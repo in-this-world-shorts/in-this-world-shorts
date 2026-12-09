@@ -4,6 +4,16 @@ Format (owner's request): 2D cartoon, English, first-person girl chef narrator (
 90–120 s, captions synced from the voice model's word timings, money + day HUD, ends with TWO choices
 (Option A / Option B) for viewers to vote on in the comments, then a subscribe/follow end card.
 The next part continues from whichever option wins the vote.
+Owner's rule for every part after Part 1: each part has a big PROBLEM/EVENT in the middle (a surprise that goes
+wrong and gets fixed) to add drama and make the video longer: aim for 1:45–2:00 (max 2:00). Structure:
+1) recap hook (0–3 s: "Last time you voted A/B…" + the winning choice happening), 2) things go great (money up),
+3) THE PROBLEM (music turns tense, money drops, hero sad/shocked), 4) clever comeback + win (money up, cheering),
+5) cliffhanger + new A/B vote, 6) subscribe/follow end card. Never repeat a problem; log it in the table.
+Problem ideas (use, then mark used): kitchen fire alarm / stove breaks · power cut at the busiest hour ·
+a food critic shows up secretly · rival spreads a fake rumour · rainstorm floods the street · flour runs out ·
+huge order of 100 pancakes in one hour · a famous influencer visits · rival copies the secret recipe ·
+health inspector surprise visit · broken food-truck tyre on the way to a festival · a cat steals the sign.
+
 Template: episodes/rs01_from_zero (bash setup.sh, then bash make.sh; cover.py). Voice via engine/voice.py, mix via audiomix.load_voice/master, mux via engine/mux.sh (see PLAYBOOK rule 1). Video: videos/rsNN_slug.mp4, cover: covers/rsNN_slug.jpg
 
 | Part | Story | Vote options at the end | Video | Status |
