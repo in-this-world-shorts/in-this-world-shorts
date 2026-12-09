@@ -56,6 +56,11 @@ Every run follows this file exactly.
     - TikTok: give her the file + caption to post in the app (Windsor cannot post publicly to TikTok).
     Then report the links. Update STORIES.md (posted date).
 
+## YouTube upload limit
+Windsor.ai free plan: **1 YouTube upload per day** (resets midnight Pacific = noon Dubai). If STORIES.md shows
+any "YOUTUBE PENDING" episode, tell the owner the backlog and ask which ONE to upload to YouTube today; send the
+others' files so she can upload them in the YouTube app herself if she wants. Instagram has no such limit.
+
 ## Text formats
 - YouTube title: `In This World, Everyone ___… Except Him 😳 #shorts`
 - YouTube description: 2-line story tease, "What would YOU do? Comment below! 👇", "🔔 Subscribe for a new In This World story every day!",
