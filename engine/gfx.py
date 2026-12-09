@@ -322,6 +322,9 @@ def _avatar(skin, shirt, pants, face, acc, aL, aR, legs, hair, scale_q):
         d.ellipse((238 * k, 255 * k, 282 * k, 299 * k), fill=(255, 200, 40, 255), outline=INK, width=4 * k)
         f = ImageFont.truetype(FONT, 34 * k)
         d.text((260 * k, 277 * k), "$", font=f, fill=(170, 100, 0, 255), anchor="mm")
+    if "apron" in acc:
+        R(196, 250, 324, 392, (255, 255, 255), 10)
+        d.rounded_rectangle((236 * k, 300 * k, 284 * k, 336 * k), radius=8 * k, fill=(250, 204, 21, 255), outline=INK, width=4 * k)
     if "stripe" in acc:
         d.rectangle((175 * k, 300 * k, 345 * k, 330 * k), fill=lerpc(shirt, (255, 255, 255), 0.5) + (255,))
     # arms (shoulder pivots)
@@ -390,6 +393,11 @@ def _avatar(skin, shirt, pants, face, acc, aL, aR, legs, hair, scale_q):
         P([(200, 62), (200, 6), (230, 34), (260, -4 + 10), (290, 34), (320, 6), (320, 62)], (255, 200, 40))
         for gx, gc in ((230, (239, 68, 68)), (260, (59, 130, 246)), (290, (34, 197, 94))):
             d.ellipse(((gx - 8) * k, 40 * k, (gx + 8) * k, 56 * k), fill=gc + (255,), outline=INK, width=3 * k)
+    if "chefhat" in acc:
+        R(196, 40, 324, 74, (255, 255, 255), 8)
+        for cx, cy, r in ((218, 22, 22), (260, 22, 24), (302, 22, 22)):
+            d.ellipse(((cx - r) * k, (cy - r + 2) * k, (cx + r) * k, (cy + r) * k), fill=(255, 255, 255, 255), outline=INK, width=ow)
+        d.rectangle((202 * k, 24 * k, 318 * k, 44 * k), fill=(255, 255, 255, 255))
     if "cap" in acc:
         P([(178, 74), (180, 36), (340, 36), (342, 74)], (239, 68, 68))
         P([(300, 66), (380, 66), (380, 80), (300, 80)], (200, 40, 40))
