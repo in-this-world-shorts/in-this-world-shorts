@@ -25,26 +25,16 @@ def person(frame, who, x, fy, scale, **kw):
 
 
 # ---------------------------------------------------------------- word timing
+_EXACT = None
+
+
 def word_times(lid, dur):
-    words = LINES[lid].split()
-    wts = []
-    for w in words:
-        core = len(w.strip(".,!?")) + 2.0
-        if w.endswith("..."):
-            core += 4
-        elif w[-1] in ".!?":
-            core += 2.2
-        elif w[-1] == ",":
-            core += 1.5
-        wts.append(core)
-    lead, tail = 0.08, 0.15
-    span = dur - lead - tail
-    tot = sum(wts)
-    out, t = [], lead
-    for w, wt in zip(words, wts):
-        out.append((w, t, t + span * wt / tot))
-        t += span * wt / tot
-    return out
+    """exact word timings from the voice model (vo/timing.json)."""
+    global _EXACT
+    if _EXACT is None:
+        import json
+        _EXACT = json.load(open("/home/claude/short/vo/timing.json"))
+    return [tuple(x) for x in _EXACT[lid]]
 
 
 def wt(S, lid, needle, which=0):

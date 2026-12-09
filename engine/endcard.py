@@ -8,33 +8,17 @@ import os, sys, subprocess, json, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
 from kit import *
 import kit
 import sfx
+from audiomix import to_sr, master
 
-MODELS = os.path.expanduser("~/models")
 
 
-def timed_tts(text, voice="am_michael", speed=1.08):
-    k = Kokoro(MODELS + "/kokoro-dur.onnx", MODELS + "/voices-v1.0.bin")
-    a, sr, sp = k.create_timed(text, voice=voice, speed=speed)
-    groups, cur = [], []
-    for p in sp:
-        if p.phoneme == " ":
-            if cur:
-                groups.append(cur)
-                cur = []
-        else:
-            cur.append(p)
-    if cur:
-        groups.append(cur)
-    puncts = set(".,!?;:…—\"'")
-    words = [g for g in groups if any(p.phoneme not in puncts for p in g)]
-    tw = text.split()
-    assert len(words) == len(tw), "word/phoneme group mismatch; rephrase the line"
-    times = [(min(p.start for p in g if p.phoneme not in puncts), max(p.end for p in g if p.phoneme not in puncts)) for g in words]
-    return a, sr, dict(dur=len(a) / sr, words=[(w, s, e) for w, (s, e) in zip(tw, times)])
+def timed_tts(text, voice="am_michael", speed=1.05):
+    from voice import timed_line
+    a, sr, words = timed_line(text, voice, speed)
+    return a, sr, dict(dur=len(a) / sr, words=words)
 
 
 def main(out, line, caption):
@@ -87,20 +71,18 @@ def main(out, line, caption):
         if j0 > i0:
             mix[i0:j0] += y[: j0 - i0] * g
 
-    music = sfx.happy_track(N) * 0.3
-    mix += music
+    mix += sfx.happy_track(N) * 0.55
     put(sfx.s_whoosh(0.3), 0.0, 0.5)
-    vo = a if sr == sfx.SR else np.interp(np.linspace(0, len(a) - 1, int(len(a) * sfx.SR / sr)), np.arange(len(a)), a)
-    put(vo, S["lines"]["END"][0], 1.0)
+    vbus = np.zeros(N)
+    va = to_sr(np.asarray(a, dtype="float64"), sr)
+    i0 = int(S["lines"]["END"][0] * sfx.SR)
+    vbus[i0:i0 + len(va)] = va[: max(0, N - i0)]
     put(sfx.s_pop(), t_sub - 0.05, 0.8)
     put(sfx.s_ding(), t_sub + 0.7, 0.6)
     put(sfx.s_pop(), t_fol - 0.05, 0.7)
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix / (np.abs(mix).max() + 1e-9) * 0.93
     tmpa = out + ".a.wav"
-    sf.write(tmpa, np.stack([mix, mix], 1), sfx.SR)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmpv, "-i", tmpa, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", out], check=True)
+    sf.write(tmpa, master(vbus, mix), sfx.SR)
+    subprocess.run(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "mux.sh"), tmpv, tmpa, out], check=True)
     os.remove(tmpv)
     os.remove(tmpa)
     print("endcard ok", round(S["dur"], 2))

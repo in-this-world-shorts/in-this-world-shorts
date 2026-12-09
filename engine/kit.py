@@ -246,3 +246,18 @@ def run_pose(t, speed=12, amp=0.9):
     return dict(armL=(amp * s, 0.1), armR=(-amp * s, 0.1), legL=-amp * s, legR=amp * s)
 
 
+
+
+_VIG = {}
+
+
+def vignette(strength):
+    """dark edges overlay (RGBA, output size)."""
+    if strength not in _VIG:
+        y, x = np.mgrid[0:H, 0:W]
+        d = np.sqrt(((x - W / 2) / (W * 0.62)) ** 2 + ((y - H * 0.58) / (H * 0.55)) ** 2)
+        a = np.clip(d - 0.55, 0, 1) * 255 * strength * 1.6
+        im = Image.new("RGBA", (W, H), (5, 5, 20, 0))
+        im.putalpha(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+        _VIG[strength] = im
+    return _VIG[strength]

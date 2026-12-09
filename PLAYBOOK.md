@@ -1,11 +1,17 @@
 # In This World — daily Shorts playbook
 
 Channel: **sheesh no** (YouTube) · **@sheeshno7** (Instagram) · TikTok posted by the owner by hand.
-One new episode per day. Every run follows this file exactly.
+Two series: **In This World** (afternoon, 1 per day) and **What If** (night, 1 per day — see the What If section).
+Every run follows this file exactly.
 
 ## Hard rules (owner's standing requirements)
-1. **Captions exactly synced to the voice.** Always generate narration with `create_timed` through the
-   duration-patched Kokoro model (setup.sh) and drive captions from `vo/timing.json`. Never estimate word times.
+1. **Voice over must be perfect, captions exactly synced to it.** Generate narration ONLY with `engine/voice.py`
+   (`timed_line`, full-quality fp32 Kokoro patched for durations; aligns merged words) and drive captions from
+   `vo/timing.json`. Never estimate word times. Load narration/laugh WAVs into the mix ONLY with
+   `audiomix.load_voice()` (they are 24 kHz; the mix is 44.1 kHz — skipping the resample plays the voice 1.8x
+   too fast; this bug shipped in Part 1 once). Master with `audiomix.master()` (voice untouched, bed ducked)
+   and mux with `engine/mux.sh` (two-pass linear loudnorm). Never tanh/clip the voice.
+   Before the full render check tts.py output: every line "ok", no CLIP?/CUT?.
 2. **Roblox-like 3D blocky game look** (engine3d + kit): blocky avatars, checker floor, name tags, chat bubbles,
    power/HUD toasts. Original characters only: no Roblox logo, name, Robux, official UI or the official "Noob" design.
    Never write "Roblox" in titles, captions or tags.
@@ -59,3 +65,14 @@ One new episode per day. Every run follows this file exactly.
   #inthisworld #animatedstory #<topic> #fyp #viral
 - Instagram caption: hook, 2-line tease, question, "Follow @sheeshno7 for part N! 🔔", then exactly 5 hashtags
   (Instagram caps at 5): #inthisworld #animatedstory #<topic> #reels #viral
+
+## What If series (night)
+Template: `episodes/wf01_egypt_3026` (voice bm_george, documentary tone; audio_wf.py = cinematic Egyptian-style bed —
+make a fitting bed per topic). Structure the owner asked for, ~61–66 s:
+1. **Hook 0–3 s**: the most impressive shot first + big title "WHAT IF …?" No slow intro.
+2. **Build curiosity**: 3 creations as a countdown #4 → #2, each more impressive (toast label "#N" + name, bottom).
+3. **Tension beat** (dark, heartbeat, riser) then **the most surprising creation #1** with the biggest effects.
+4. **Choice**: split screen "1" vs "2", "WHICH ONE WOULD YOU CHOOSE?", last line
+   "Comment one or two below, and follow for more what ifs!" (this is its subscribe/follow ending; no Noob end card).
+Real cultures/history: respectful, no stereotypes, real facts correct, fiction clearly "what if".
+Log What If episodes in STORIES.md (What If table). File names: `wfNN_slug`.

@@ -3,6 +3,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "engine"))
 MODELS = os.path.expanduser("~/models")
 NARR = "am_michael"
+SPEED = 1.05
 LINES = {
     "L0": "In this world... everyone is born with a superpower!",
     "L1": "The second you spawn, you get one. Super speed. Flying. Fire hands!",

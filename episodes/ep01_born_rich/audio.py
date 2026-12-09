@@ -1,6 +1,9 @@
 import random
 import numpy as np
 import soundfile as sf
+import sys
+sys.path.insert(0, '/home/claude/repo/engine')
+from audiomix import load_voice, master
 from timeline import SCENES, TOTAL
 from scenes import wt, lstart, lend, word_times
 
@@ -298,7 +301,7 @@ def main():
     # voice
     for s in SCENES:
         for lid, (st, dur) in s["lines"].items():
-            a, sr = sf.read(f"/home/claude/short/vo/{lid}.wav")
+            a = load_voice(f"/home/claude/short/vo/{lid}.wav")
             put(a, s["start"] + st, 1.0, vo)
 
     # ---------- music envelopes
@@ -314,10 +317,7 @@ def main():
                     (broke_t + 1.0, 0), (broke_t + 1.3, 0.8), (SC["rich"]["start"] - 0.05, 0.8), (SC["rich"]["start"], 0), (TOTAL + 1, 0)])
     music = happy_track(N) * happy + sad_track(N) * sad * 1.4
     # duck under voice
-    v_env = np.convolve(np.abs(vo), np.ones(2205) / 2205, mode="same")
-    duck = 1 - 0.45 * np.clip(v_env / 0.04, 0, 1)
-    duck = np.convolve(duck, np.ones(4410) / 4410, mode="same")
-    mix += music * duck * 0.55
+    mix += music * 0.55
 
     # ---------- SFX
     for s in SCENES:
@@ -371,7 +371,7 @@ def main():
     put(s_buzzer(), A("burger", wt(S, "L4", "burger") + 0.1), 0.6)
     lf = lstart(S, "L4b")
     for lid, off, g in (("H1", 0.25, 0.55), ("H2", 0.55, 0.5), ("H3", 0.95, 0.5), ("H1", 1.6, 0.45)):
-        a, _ = sf.read(f"/home/claude/short/vo/{lid}.wav")
+        a = load_voice(f"/home/claude/short/vo/{lid}.wav")
         put(a, A("burger", lf + off), g)
 
     S = SC["work"]
@@ -419,10 +419,7 @@ def main():
     put(s_pop(), A("outro", wt(S, "L8", "this")), 0.7)
     put(s_ding(), A("outro", wt(S, "L8", "Comment")), 0.5)
 
-    mix = mix * 0.8 + vo * 1.0
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix / (np.abs(mix).max() + 1e-9) * 0.93
-    st = np.stack([mix, mix], axis=1)
+    st = master(vo, mix)
     sf.write("/home/claude/short/out/audio.wav", st[: int(TOTAL * SR)], SR)
     print("audio ok", round(TOTAL, 2))
 

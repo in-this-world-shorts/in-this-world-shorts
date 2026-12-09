@@ -6,6 +6,7 @@ import random
 import numpy as np
 import soundfile as sf
 from sfx import *
+from audiomix import load_voice, master
 from shots import SHOTS, TOTAL, wt, ls, le
 
 N = int((TOTAL + 0.5) * SR)
@@ -82,7 +83,7 @@ def main():
 
     for s in SHOTS:
         for lid, (st, dur) in s["lines"].items():
-            a, _ = sf.read(HERE + f"/vo/{lid}.wav")
+            a = load_voice(HERE + f"/vo/{lid}.wav")
             put(a, s["start"] + st, 1.0, vo)
 
     # music envelopes: happy theme, sad section (noob..laugh), epic at copy/strong/outro
@@ -93,10 +94,7 @@ def main():
     t_noob = A("noob", wt(SC["noob"], "L2", "Noob"))
     sad = gain([(0, 0), (t_noob, 0), (t_noob + 0.6, 1), (tw - 0.05, 1), (tw + 0.3, 0), (TOTAL + 1, 0)])
     music = happy_track(N) * happy + sad_track(N) * sad * 1.4
-    v_env = np.convolve(np.abs(vo), np.ones(2205) / 2205, mode="same")
-    duck = 1 - 0.45 * np.clip(v_env / 0.04, 0, 1)
-    duck = np.convolve(duck, np.ones(4410) / 4410, mode="same")
-    mix += music * duck * 0.55
+    mix += music * 0.55
 
     for s in SHOTS:
         if s["name"] not in ("intro", "noob"):
@@ -154,7 +152,7 @@ def main():
     # laugh
     S = SC["laugh"]
     for lid, off, g in (("H1", 0.3, 0.55), ("H2", 0.6, 0.5), ("H3", 1.0, 0.5), ("H1", 1.7, 0.45), ("H2", 2.2, 0.4)):
-        a, _ = sf.read(os.path.join(HERE, "..", "..", "engine", "laughs", f"{lid}.wav"))
+        a = load_voice(os.path.join(HERE, "..", "..", "engine", "laughs", f"{lid}.wav"))
         put(a, A("laugh", off + ls(S, "L4")), g)
     for k in range(4):
         put(s_pop() * 0.6, A("laugh", ls(S, "L4") + 0.15 * k), 0.5)
@@ -218,10 +216,8 @@ def main():
     put(s_pop(), A("outro", wt(S, "L9", "would")), 0.7)
     put(s_ding(), A("outro", wt(S, "L9", "Comment")), 0.5)
 
-    mix = mix * 0.8 + vo
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix / (np.abs(mix).max() + 1e-9) * 0.93
-    sf.write(HERE + "/out/audio.wav", np.stack([mix, mix], 1)[: int(TOTAL * SR)], SR)
+    st = master(vo, mix)
+    sf.write(HERE + "/out/audio.wav", st[: int(TOTAL * SR)], SR)
     print("audio ok", round(TOTAL, 2))
 
 
