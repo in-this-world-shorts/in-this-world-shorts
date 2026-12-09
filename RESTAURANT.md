@@ -4,7 +4,7 @@ Format (owner's request): 2D cartoon, English, first-person girl chef narrator (
 90–120 s, captions synced from the voice model's word timings, money + day HUD, ends with TWO choices
 (Option A / Option B) for viewers to vote on in the comments, then a subscribe/follow end card.
 The next part continues from whichever option wins the vote.
-Template: episodes/rs01_from_zero (bash make.sh; cover.py). Video: videos/rsNN_slug.mp4, cover: covers/rsNN_slug.jpg
+Template: episodes/rs01_from_zero (bash setup.sh, then bash make.sh; cover.py). Voice via engine/voice.py, mix via audiomix.load_voice/master, mux via engine/mux.sh (see PLAYBOOK rule 1). Video: videos/rsNN_slug.mp4, cover: covers/rsNN_slug.jpg
 
 | Part | Story | Vote options at the end | Video | Status |
 |------|-------|-------------------------|-------|--------|

@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "engine"))
 import numpy as np
 import soundfile as sf
 from sfx import *
+from audiomix import load_voice, master
 from shots import SHOTS, TOTAL, SC, wt, ls, le
 
 N = int((TOTAL + 0.5) * SR)
@@ -48,7 +49,7 @@ def main():
 
     for s in SHOTS:
         for lid, (st, dur) in s["lines"].items():
-            a, _ = sf.read(HERE + f"/vo/{lid}.wav")
+            a = load_voice(HERE + f"/vo/{lid}.wav")
             put(a, s["start"] + st, 1.0, vo)
 
     # music: happy, sad dip (nobody came..pigeon), tense (truck..boss), epic back at "it's on"
@@ -59,10 +60,7 @@ def main():
     happy = gain([(0, 1), (d1, 1), (d1 + 0.4, 0), (kid, 0), (kid + 0.6, 1), (tr - 0.2, 1), (tr + 0.2, 0), (on - 0.05, 0), (on + 0.2, 1.15), (TOTAL - 0.3, 1.1), (TOTAL + 0.5, 0)])
     sad = gain([(0, 0), (d1, 0), (d1 + 0.4, 1), (kid, 1), (kid + 0.5, 0), (tr - 0.2, 0), (tr + 0.3, 1.3), (on - 0.05, 1.3), (on + 0.1, 0), (TOTAL + 1, 0)])
     music = happy_track(N) * happy + sad_track(N) * sad * 1.4
-    v_env = np.convolve(np.abs(vo), np.ones(2205) / 2205, mode="same")
-    duck = 1 - 0.45 * np.clip(v_env / 0.04, 0, 1)
-    duck = np.convolve(duck, np.ones(4410) / 4410, mode="same")
-    mix += music * duck * 0.5
+    mix += music * 0.55
 
     for s in SHOTS[1:]:
         put(s_whoosh(0.35), s["start"] - 0.12, 0.4)
@@ -156,7 +154,7 @@ def main():
 
     S = SC["boss"]
     for lid, off, g in (("H1", 0.0, 0.5), ("H2", 0.3, 0.5), ("H3", 0.7, 0.45)):
-        a, _ = sf.read(os.path.join(HERE, "..", "..", "engine", "laughs", f"{lid}.wav"))
+        a = load_voice(os.path.join(HERE, "..", "..", "engine", "laughs", f"{lid}.wav"))
         put(a, A("boss", wt(S, "L17", "laughed") + off), g)
     put(s_pop(), A("boss", ls(S, "L18") - 0.1), 0.6)
     put(s_boom(), A("boss", wt(S, "L19", "on")), 0.9)
@@ -180,10 +178,8 @@ def main():
     put(s_ding(), A("end", wt(S, "L24", "follow")), 0.7)
     put(s_cheer(2.5), A("end", wt(S, "L24", "Subscribe")), 0.3)
 
-    mix = mix * 0.8 + vo
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix / (np.abs(mix).max() + 1e-9) * 0.93
-    sf.write(HERE + "/out/audio.wav", np.stack([mix, mix], 1)[: int(TOTAL * SR)], SR)
+    st = master(vo, mix)
+    sf.write(HERE + "/out/audio.wav", st[: int(TOTAL * SR)], SR)
     print("audio ok", round(TOTAL, 2))
 
 
