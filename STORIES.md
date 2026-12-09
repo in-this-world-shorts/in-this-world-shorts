@@ -2,8 +2,8 @@
 
 | Ep | Premise | Folder / video | Posted |
 |----|---------|----------------|--------|
-| 1 | Everyone is born rich… except him (Noob works, ends richest) | episodes/ep01_born_rich (2D cartoon style) / videos/ep01_born_rich.mp4 | — |
-| 2 | Everyone is born with a superpower… except him (his power: copying powers) | episodes/ep02_superpower / videos/ep02_superpower.mp4 | — |
+| 1 | Everyone is born rich… except him (Noob works, ends richest) | episodes/ep01_born_rich (2D cartoon style) / videos/ep01_born_rich.mp4 | 2026-12-09 YouTube ZGNRJrsgUmY + Instagram; TikTok by owner |
+| 2 | Everyone is born with a superpower… except him (his power: copying powers) | episodes/ep02_superpower / videos/ep02_superpower.mp4 | READY, not posted (cover: covers/ep02_superpower.jpg) |
 
 ## Idea bank (use, then move to the log)
 - Everyone can fly… except him
