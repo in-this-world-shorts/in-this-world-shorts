@@ -18,4 +18,4 @@ Template: episodes/rs01_from_zero (bash setup.sh, then bash make.sh; cover.py). 
 
 | Part | Story | Vote options at the end | Video | Status |
 |------|-------|-------------------------|-------|--------|
-| 1 | $0 → cardboard-box pancake stand, pigeon steals pancake, hungry kid starts a huge line, $50 → upgrades, Day 2 $100, rival Mega Burger truck arrives, boss laughs | A: hire first helper (cook twice as fast) · B: buy a food truck | videos/rs01_from_zero.mp4 | Instagram posted 2026-12-10 (media 18134432962873394). YOUTUBE PENDING: scheduled for 12:02 Dubai 2026-12-10 after the daily limit resets. TikTok: owner |
+| 1 | $0 → cardboard-box pancake stand, pigeon steals pancake, hungry kid starts a huge line, $50 → upgrades, Day 2 $100, rival Mega Burger truck arrives, boss laughs | A: hire first helper (cook twice as fast) · B: buy a food truck | videos/rs01_from_zero.mp4 | Instagram posted 2026-12-10 (media 18134432962873394). YouTube posted 2026-12-10 (ALz16BuVsoE). TikTok: owner |
