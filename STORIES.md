@@ -4,6 +4,7 @@
 |----|---------|----------------|--------|
 | 1 | Everyone is born rich… except him (Noob works, ends richest) | episodes/ep01_born_rich / videos/ep01_born_rich.mp4 (voice fixed) | YouTube: OLD fast-voice version ZGNRJrsgUmY (2026-12-09), fixed version NOT on YouTube yet. Instagram: fixed version posted 2026-12-09 (old fast-voice Reel 18112765175620059 still up). TikTok: owner |
 | 2 | Everyone is born with a superpower… except him (his power: copying powers) | episodes/ep02_superpower / videos/ep02_superpower.mp4 (cover covers/ep02_superpower.jpg) | Instagram posted 2026-12-09. YOUTUBE PENDING (daily upload limit). TikTok: owner |
+| 3 | Everyone gets a pet dragon… except him (his egg won't hatch; he hugs it, it hatches a legendary rainbow dragon) | episodes/ep03_dragon / videos/ep03_dragon.mp4 (cover covers/ep03_dragon.jpg) | READY, not posted (made 2026-12-10). TikTok: owner |
 
 ## What If log (night series)
 | Ep | Premise | Folder / video | Posted |
@@ -23,7 +24,6 @@
 ## Idea bank (use, then move to the log)
 - Everyone can fly… except him
 - Your height shows how strong you are
-- Everyone has a pet dragon… except him
 - You can't touch the colour red
 - Everyone is born a genius… except him
 - Your hair shows your IQ
