@@ -1,0 +1,35 @@
+NARR = "af_heart"
+SPEED = 1.1
+LINES = {
+    "L0": "Last time, you voted A... and B! It was a tie!",
+    "L0b": "So I'm doing both!",
+    "L1": "Day four. The Big Food Festival!",
+    "L2": "Fifty cooks. One golden trophy. And a prize of five hundred dollars!",
+    "L3": "And guess who else entered? The Mega Burger boss!",
+    "L4": "Cooks, make your best pancakes. You have one hour!",
+    "L5": "Leo flipped, I mixed, and our pancakes smelled amazing!",
+    "L6": "The crowd loved us. We were winning!",
+    "L7": "But then... a giant gust of wind blew in!",
+    "L8": "Whoosh! Our whole bag of flour flew away!",
+    "L9": "Fifty dollars of flour, gone. And only ten minutes left!",
+    "L10": "No flour means no pancakes. I wanted to give up.",
+    "L11": "Then I saw the fruit stand next door. Bananas!",
+    "L12": "Grandma's secret recipe! Banana pancakes need no flour!",
+    "L13": "We mashed bananas, eggs and oats, super fast!",
+    "L14": "Three, two, one... done!",
+    "L15": "The judge took one bite... and his eyes went wide.",
+    "L16": "Ten out of ten! The winner is... Sunny Pancakes!",
+    "L17": "We won the golden trophy, and five hundred dollars!",
+    "L18": "Even the Mega Burger boss clapped!",
+    "L19": "So I used the prize money to rent a real shop, with tables!",
+    "L20": "My very first restaurant! The line went around the block!",
+    "L21": "But on opening night, a famous TV chef walked in.",
+    "L22": "I want you on my cooking show!",
+    "L23": "But my new shop needs me too. So, help me choose!",
+    "L24": "Option A: go on the TV cooking show, and get famous!",
+    "L25": "Option B: buy a food truck, and bring pancakes to the whole city!",
+    "L26": "Which one? Comment A or B! The winner happens in part four!",
+    "L27": "Subscribe and follow for part four!",
+}
+# lines spoken by someone other than the narrator: id -> (voice, speed)
+VOICES = {"L4": ("bm_lewis", 1.05), "L16": ("bm_lewis", 1.05), "L22": ("af_bella", 1.05)}
