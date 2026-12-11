@@ -10,7 +10,7 @@
 ## What If log (night series)
 | Ep | Premise | Folder / video | Posted |
 |----|---------|----------------|--------|
-| W1 | What if ancient Egypt never ended (year 3026): flying chariots, robot sphinx, sky pyramid, #1 pyramid rockets | episodes/wf01_egypt_3026 / videos/wf01_egypt_3026.mp4 (cover covers/wf01_egypt_3026.jpg) | YouTube: uploaded by owner herself (YouTube app). Instagram: not posted by Claude (owner said no backlog uploads needed, 2026-12-11). TikTok: owner |
+| W1 | What if ancient Egypt never ended (year 3026): flying chariots, robot sphinx, sky pyramid, #1 pyramid rockets | episodes/wf01_egypt_3026 / videos/wf01_egypt_3026.mp4 (cover covers/wf01_egypt_3026.jpg) | YouTube: uploaded by owner herself (YouTube app). Instagram posted 2026-12-11 (media 17897583828621072). TikTok: owner |
 
 ## What If idea bank
 - What if the pyramids were built today?
