@@ -6,6 +6,7 @@
 | 2 | Everyone is born with a superpower… except him (his power: copying powers) | episodes/ep02_superpower / videos/ep02_superpower.mp4 (cover covers/ep02_superpower.jpg) | Instagram posted 2026-12-09. YouTube: uploaded by owner herself (YouTube app). TikTok: owner |
 | 3 | Everyone gets a pet dragon… except him (his egg won't hatch; he hugs it, it hatches a legendary rainbow dragon) | episodes/ep03_dragon / videos/ep03_dragon.mp4 (cover covers/ep03_dragon.jpg) | Instagram posted 2026-12-10 (media 18496525930106886). YouTube: uploaded by owner herself (YouTube app). TikTok: owner |
 | 4 | Everyone can fly… except him (paper wings + giant fan crash; he climbs every day; storm traps friends on the tallest tower, he climbs up, rope slide; friends lift him into the sky) | episodes/ep04_fly / videos/ep04_fly.mp4 (cover covers/ep04_fly.jpg, 68 s) | YouTube posted 2026-12-11 (t-eS3gwj8U4). Instagram posted 2026-12-11 (media 18288941779290659). TikTok: owner |
+| 5 | Everyone can talk to animals… except him (cat just says meow, translator hat explodes, dog runs from his bark; he helps animals every day; thunderstorm stampede, nobody can calm them, the animals trust Noob and follow him to the barn; that night the cat says "thank you, Noob!") | episodes/ep05_animals / videos/ep05_animals.mp4 (cover covers/ep05_animals.jpg, 69.7 s) | READY, not posted (made 2026-12-12) |
 
 ## What If log (night series)
 | Ep | Premise | Folder / video | Posted |
@@ -32,7 +33,6 @@
 - Your shoes decide how fast you run
 - Everyone gets a wish on their birthday… except him
 - Whoever falls asleep turns into a zombie (silly, not scary)
-- Everyone can talk to animals… except him
 - The floor is lava every day at noon
 - Your shadow is your best friend
 - Everyone has a jetpack… except him
