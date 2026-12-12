@@ -7,7 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gfx import (text, text_fit, badge, coin, sparkle, confetti, flash, paste, pop, prog, ease_out, ease_back, ease_in_out,
                  lerp, lerpc, clamp, gradient, cloud, draw_rays, FONT, INK)
 
-W, H = 1080, 1920
+import os as _osz
+W, H = int(_osz.environ.get("ITW_W", 1080)), int(_osz.environ.get("ITW_H", 1920))  # vertical default; ITW_W/ITW_H for 16:9
 POP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Poppins-Bold.ttf")
 
 

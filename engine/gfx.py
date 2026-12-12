@@ -4,7 +4,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H = 1080, 1920
+import os as _osz
+W, H = int(_osz.environ.get("ITW_W", 1080)), int(_osz.environ.get("ITW_H", 1920))  # vertical default; ITW_W/ITW_H for 16:9
 import os as _os
 FONT = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "fonts", "Anton-Regular.ttf")
 INK = (27, 27, 47, 255)

@@ -3,7 +3,8 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-W, H = 1080, 1920
+import os as _osz
+W, H = int(_osz.environ.get("ITW_W", 1080)), int(_osz.environ.get("ITW_H", 1920))  # vertical default; ITW_W/ITW_H for 16:9
 SS = 2
 RW, RH = W * SS, H * SS
 LIGHT = np.array([0.4, 0.75, 0.6])
